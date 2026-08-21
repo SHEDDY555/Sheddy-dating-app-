@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Connect with people who match your preferences."
+    >
+    <title>Connectly - Dating App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">♥</span>
+            <span>Connectly</span>
+        </div>
+
+        <button class="icon-btn" id="profileBtn" aria-label="Open profile">
+            👤
+        </button>
+    </header>
+
+
+    <!-- DISCOVER PAGE -->
+    <main id="discoverPage" class="page active">
+
+        <div class="welcome">
+            <p class="small-text">Discover</p>
+            <h1>Find your connection</h1>
+            <p>People matching your preferences.</p>
+        </div>
+
+
+        <!-- FILTERS -->
+        <section class="filters">
+
+            <div class="filter-group">
+                <label for="genderPreference">Show me</label>
+
+                <select id="genderPreference">
+                    <option value="women">Women</option>
+                    <option value="men">Men</option>
+                    <option value="nonbinary">Non-binary</option>
+                    <option value="all">Everyone</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="distance">Distance</label>
+
+                <select id="distance">
+                    <option value="10">Within 10 km</option>
+                    <option value="25">Within 25 km</option>
+                    <option value="50">Within 50 km</option>
+                    <option value="100">Within 100 km</option>
+                </select>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE CARD -->
+        <section class="card-area">
+
+            <div id="emptyState" class="empty-state hidden">
+                <div>✨</div>
+                <h2>No more profiles</h2>
+                <p>Change your preferences or check again later.</p>
+                <button class="primary-btn" id="reloadBtn">
+                    Find more people
+                </button>
+            </div>
+
+
+            <article id="profileCard" class="profile-card">
+
+                <div class="profile-image-wrapper">
+
+                    <img
+                        id="profileImage"
+                        src=""
+                        alt="Dating profile"
+                    >
+
+                    <div class="online-badge">
+                        <span></span>
+                        Online
+                    </div>
+
+                    <div class="match-score">
+                        <strong id="matchScore">95%</strong>
+                        match
+                    </div>
+
+                </div>
+
+
+                <div class="profile-info">
+
+                    <div class="name-row">
+                        <h2 id="profileName">Alex</h2>
+                        <span id="verifiedBadge" class="verified">
+                            ✓
+                        </span>
+                    </div>
+
+                    <p id="profileDetails">
+                        25 • Abuja
+                    </p>
+
+                    <p id="profileBio">
+                        Loves music, traveling and meeting interesting people.
+                    </p>
+
+                    <div class="interests" id="interests"></div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ACTIONS -->
+            <div class="actions">
+
+                <button
+                    class="action-btn skip"
+                    id="skipBtn"
+                    aria-label="Skip profile"
+                >
+                    ✕
+                </button>
+
+                <button
+                    class="action-btn super"
+                    id="superBtn"
+                    aria-label="Super like"
+                >
+                    ★
+                </button>
+
+                <button
+                    class="action-btn like"
+                    id="likeBtn"
+                    aria-label="Like profile"
+                >
+                    ♥
+                </button>
+
+            </div>
+
+            <p class="action-hint">
+                Swipe through profiles • Like someone to connect
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- MATCHES PAGE -->
+    <main id="matchesPage" class="page">
+
+        <div class="page-heading">
+            <p class="small-text">Connections</p>
+            <h1>Your Matches</h1>
+            <p>People you've connected with.</p>
+        </div>
+
+        <div id="matchesList" class="matches-list"></div>
+
+    </main>
+
+
+    <!-- CHAT PAGE -->
+    <main id="chatPage" class="page">
+
+        <div class="chat-header">
+
+            <button class="back-btn" id="backToMatches">
+                ←
+            </button>
+
+            <div>
+                <strong id="chatName">Alex</strong>
+                <small id="chatStatus">Online</small>
+            </div>
+
+        </div>
+
+
+        <div id="messages" class="messages">
+
+            <div class="system-message">
+                You matched! Start the conversation.
+            </div>
+
+        </div>
+
+
+        <form id="chatForm" class="chat-input">
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type a message..."
+                maxlength="500"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                ➤
+            </button>
+
+        </form>
+
+    </main>
+
+
+    <!-- PROFILE SETTINGS -->
+    <main id="profilePage" class="page">
+
+        <div class="page-heading">
+            <p class="small-text">Account</p>
+            <h1>Your Profile</h1>
+        </div>
+
+        <div class="settings-card">
+
+            <div class="avatar">
+                👤
+            </div>
+
+            <h2>My Dating Profile</h2>
+
+            <label>
+                Display name
+                <input
+                    id="displayName"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Your name"
+                >
+            </label>
+
+
+            <label>
+                I am interested in
+                <select id="profilePreference">
+                    <option value="women">Women</option>
+                    <option value="men">Men</option>
+                    <option value="nonbinary">Non-binary</option>
+                    <option value="all">Everyone</option>
+                </select>
+            </label>
+
+
+            <label class="security-option">
+                <input type="checkbox" id="privacyMode" checked>
+                Privacy mode enabled
+            </label>
+
+
+            <button class="primary-btn" id="saveProfile">
+                Save Profile
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-btn active" data-page="discoverPage">
+            <span>♥</span>
+            <small>Discover</small>
+        </button>
+
+        <button class="nav-btn" data-page="matchesPage">
+            <span>💬</span>
+            <small>Matches</small>
+            <b id="matchCount" class="notification">0</b>
+        </button>
+
+        <button class="nav-btn" data-page="profilePage">
+            <span>👤</span>
+            <small>Profile</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
